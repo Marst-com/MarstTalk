@@ -15,13 +15,19 @@ export function createMessageInput() {
 
     const textarea = container.querySelector("textarea");
     const sendButton = container.querySelector("button");
-    const history = container.closest(".message-content")
-        .querySelector(".message-history");
 
     function sendMessage() {
         const content = textarea.value.trim();
 
         if (!content) return;
+
+        const messageView = container.closest(".message-content");
+        const history = messageView?.querySelector(".message-history");
+
+        if (!history) {
+            console.error("Message history not found.");
+            return;
+        }
 
         const message = document.createElement("div");
         message.className = "message sent";
