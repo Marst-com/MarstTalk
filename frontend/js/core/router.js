@@ -1,11 +1,12 @@
 
+import { renderChat } from "../modules/chat/index.js";
+
 export function initializeRouter() {
     const app = document.getElementById("app");
 
-    app.innerHTML = `
-        <main class="loading-screen">
-            <h1>MarstTalk</h1>
-            <p>Welcome to MarstTalk.</p>
-        </main>
-    `;
+    if (!app) {
+        throw new Error("App root element not found.");
+    }
+
+    renderChat(app);
 }
