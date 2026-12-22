@@ -2,13 +2,31 @@
 import { initializeRouter } from "./core/router.js";
 
 async function initializeApp() {
-    console.log("MarstTalk initializing...");
+    const app = document.getElementById("app");
 
-    initializeRouter();
+    try {
+        app.innerHTML = `
+            <main class="loading-screen">
+                <h1>MarstTalk</h1>
+                <p>Starting...</p>
+            </main>
+        `;
 
-    console.log("MarstTalk initialized.");
+        initializeRouter();
+
+    } catch (error) {
+        console.error(error);
+
+        app.innerHTML = `
+            <main class="loading-screen">
+                <h1>MarstTalk</h1>
+                <p>Application failed to start.</p>
+                <button onclick="location.reload()">
+                    Retry
+                </button>
+            </main>
+        `;
+    }
 }
 
-initializeApp().catch(error => {
-    console.error("Application initialization failed:", error);
-});
+initializeApp();
