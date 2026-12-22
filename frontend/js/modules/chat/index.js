@@ -1,6 +1,3 @@
-
-import "./chat.css";
-
 import { createSidebar } from "./sidebar.js";
 import { createConversationList } from "./conversation-list.js";
 import { createMessageView } from "./message-view.js";
