@@ -1,22 +1,26 @@
+
 import { createSidebar } from "./sidebar.js";
 import { createConversationList } from "./conversation-list.js";
 import { createMessageView } from "./message-view.js";
 
 export function renderChat(app) {
-    app.innerHTML = `
-        <div class="chat-layout">
-            <aside class="chat-sidebar"></aside>
-            <section class="conversation-panel"></section>
-            <main class="message-panel"></main>
-        </div>
-    `;
+    app.innerHTML = "";
 
-    app.querySelector(".chat-sidebar")
-        .appendChild(createSidebar());
+    const layout = document.createElement("div");
+    layout.className = "chat-layout";
 
-    app.querySelector(".conversation-panel")
-        .appendChild(createConversationList());
+    const sidebar = document.createElement("aside");
+    sidebar.className = "chat-sidebar";
+    sidebar.appendChild(createSidebar());
 
-    app.querySelector(".message-panel")
-        .appendChild(createMessageView());
+    const conversations = document.createElement("section");
+    conversations.className = "conversation-panel";
+    conversations.appendChild(createConversationList());
+
+    const messages = document.createElement("main");
+    messages.className = "message-panel";
+    messages.appendChild(createMessageView());
+
+    layout.append(sidebar, conversations, messages);
+    app.appendChild(layout);
 }
